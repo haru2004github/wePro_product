@@ -18,3 +18,18 @@
 .card .details div+div{margin-top:3px}
 .features summary{font-size:14px;color:var(--brand-text)}
 select:focus-visible,button:focus-visible,.features summary:focus-visible,a:focus-visible{outline:3px solid #86ad54;outline-offset:3px}
+/* Product layout inspired by the wePro catalogue. */
+:root{--ink:#19263b;--line:#e2e8f0;--paper:#f4f6fa}
+body{background:var(--paper)}
+header{border-bottom:3px solid #ff7316}
+.brand{gap:12px;letter-spacing:0}
+.brand-logo{width:125px;max-height:48px;object-fit:contain;object-position:left center}
+.brand-caption{border-left:1px solid #dce3e9;padding-left:12px;color:#64748b;font-size:10px;letter-spacing:1.2px;font-weight:700}
+.hero{background:#0b1120;color:#fff;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:40px 40px}
+.hero-copy p{color:#cbd5e1}.hero .eyebrow{color:#fb923c}.hero .eyebrow i{background:#ff7316}.hero h1 em{color:#ff7316}.hero-copy a{color:#fff;border-color:#ff7316}.hero .orbit{border-color:#ffffff25}.hero .badge{color:#334155}.hero .art svg path:first-child{fill:#ffb070;stroke:#ff7316}.hero .art svg path:last-child{stroke:#793400}
+.heading h2 span{color:#ff7316}.heading .eyebrow{color:#dd6313}.heading .eyebrow i{background:#ff7316}
+.catalog{padding-top:65px}.toolbar{margin-top:30px}.result{color:#68798a}
+.brand-section{margin:35px 0 48px}.brand-heading{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #dce3ea;padding:0 0 14px;margin-bottom:20px}.brand-heading h3{margin:5px 0 0;font-size:27px;letter-spacing:-.5px}.brand-kicker{font-size:10px;letter-spacing:1.4px;color:#ed6c18;font-weight:700}.brand-count{font-size:13px;color:#6e7d8d}.grid{align-items:start}
+.card{border:1px solid #e2e8f0;border-top:3px solid var(--brand,#8a9bad);padding:20px;box-shadow:0 6px 24px #14213d0a;min-height:0}.card:hover{transform:none}.product-head{display:flex;align-items:center;gap:14px;min-height:84px;margin-bottom:18px}.product-image{width:78px;height:78px;flex:none;display:grid;place-items:center;background:#f8fafc;border:1px solid #eff2f6;border-radius:14px;padding:7px}.product-image img{width:100%;height:100%;object-fit:contain}.product-brand{font-size:12px;font-weight:700;color:var(--brand-text)}.product-head h4{font-size:18px;line-height:1.35;margin:3px 0 4px}.plan-count{font-size:12px;color:#738091}
+.price-panel{background:#f8fafc;border:1px solid #edf1f5;border-radius:12px;overflow:hidden}.price-heading{display:flex;justify-content:space-between;padding:10px 12px;background:var(--tint);color:var(--brand-text);font-size:10px;font-weight:700;letter-spacing:.8px}.plan-row{display:flex;justify-content:space-between;gap:10px;padding:12px;border-top:1px solid #e5ebf0}.price-heading+.plan-row{border-top:0}.plan-meta,.plan-price{display:flex;flex-direction:column;gap:3px}.plan-meta strong{font-size:14px;color:#26384b}.plan-meta span{font-size:12px;color:#6b7b8a}.plan-meta .extra{font-size:11px}.plan-price{text-align:right;min-width:100px}.plan-price strong{font-size:16px;color:#172b3c}.plan-price span{font-size:12px;color:#577365;white-space:nowrap}.rate-note{font-size:11px;color:#788998;margin:10px 2px 0}.features{margin-top:15px}.features summary{font-size:14px}
+@media(max-width:560px){.brand-logo{width:100px}.brand-caption{font-size:9px}.brand-section{margin:28px 0 38px}.brand-heading h3{font-size:23px}.catalog{padding-top:45px}.product-head{min-height:74px}.product-image{width:70px;height:70px}}

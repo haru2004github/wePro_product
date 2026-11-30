@@ -47,7 +47,13 @@ class Handler(BaseHTTPRequestHandler):
     self.json(503,{'error':'Google Sheet ကို ယခုအချိန်တွင် ဖတ်လို့မရပါ။ Refresh ပြန်လုပ်ကြည့်ပါ။'})
    return
   files={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8')}
-  entry=files.get(self.path.split('?')[0])
+  path=self.path.split('?')[0]
+  if path.startswith('/assets/'):
+   asset=(ROOT / path.lstrip('/')).resolve()
+   if asset.is_file() and (ROOT / 'assets').resolve() in asset.parents:
+    import mimetypes
+    data=asset.read_bytes(); self.send_response(200); self.send_header('Content-Type',mimetypes.guess_type(str(asset))[0] or 'application/octet-stream'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data); return
+  entry=files.get(path)
   if not entry: self.send_error(404); return
   data=(ROOT/entry[0]).read_bytes(); self.send_response(200); self.send_header('Content-Type',entry[1]); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
  def json(self,status,payload):

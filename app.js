@@ -11,15 +11,33 @@ function featureRows(p){
  if(brand.includes('dr. web')||brand.includes('dr.web')) {if(p.name.includes('Android'))return rows.slice(3).map(r=>r[5]).filter(Boolean); return rows.slice(3).filter(r=>r[0]&&(r[1]||r[2]||r[3])).map(r=>r[0]+' ('+['Windows','MacOS','Linux'].filter((_,i)=>r[i+1]).join(', ')+')');}
  return [];
 }
+const imageFor=p=>{
+ const key=p.brand.toLowerCase()+'|'+p.name.toLowerCase();
+ const images={'kaspersky|standard':'kaspersky-standard.png','kaspersky|plus':'kaspersky-plus.png','kaspersky|premium':'kaspersky-premium.webp','bitdefender|antivirus plus':'bitdefender-antivirus-plus.png','bitdefender|internet security':'bitdefender-internet-security.png','bitdefender|antivirus for mac':'bitdefender-mac.png','bitdefender|total security':'bitdefender-total-security.png','dr. web|security space (pc)':'drweb-security-space.png','dr. web|security space (android)':'drweb-security-space.png'};
+ return '/assets/products/'+(images[key]||(p.brand.toLowerCase().includes('windows')?'windows.avif':''));
+};
 function render(){
- let q=search.value.trim().toLowerCase(), cat=category.value;
- let filtered=products.filter(p=>(!cat||p.brand===cat)&&[p.name,p.brand,p.devices,p.duration,...p.extra.map(d=>d.value)].join(' ').toLowerCase().includes(q));
- result.textContent=filtered.length+' PRICE OPTIONS'; count.textContent=products.length+' PRICE OPTIONS';
- if(!filtered.length){content.innerHTML='<div class="state"><div class="state-icon">⌕</div><h3>Product ရှာမတွေ့ပါ</h3><p>အခြားစာလုံးဖြင့် ရှာကြည့်ပါ သို့မဟုတ် category ကို ပြောင်းကြည့်ပါ။</p></div>';return}
- content.innerHTML='<div class="grid">'+filtered.map(p=>{
-  const feats=featureRows(p);
-  return '<article class="card '+brandClass(p.brand)+'"><div class="card-top"><div class="icon" aria-hidden="true">'+esc(p.brand.charAt(0))+'</div><span class="tag">'+esc(p.brand)+'</span></div><h3>'+esc(p.name)+'</h3><div class="details"><div><strong>Devices:</strong> '+esc(p.devices)+'</div><div><strong>'+esc(p.duration_label)+':</strong> '+esc(p.duration)+'</div>'+p.extra.map(d=>'<div><strong>'+esc(d.label)+':</strong> '+esc(number(d.value))+'</div>').join('')+'</div><div class="price"><small>'+ (p.currency?'RETAIL PRICE · USD':'SELLING PRICE · SHEET VALUE') +'</small><strong>'+(p.currency?'$':'')+esc(number(p.price))+'</strong>'+(p.currency&&rate?'<div class="converted">≈ '+esc(number(p.price*rate))+' MMK <span>at '+esc(number(rate))+' MMK / USD</span></div>':'')+'</div>'+(feats.length?'<details class="features"><summary>Product features <span>('+feats.length+')</span></summary><ul>'+feats.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></details>':'')+'</article>'
- }).join('')+'</div>';
+ const q=search.value.trim().toLowerCase(), cat=category.value;
+ const grouped=new Map();
+ for(const p of products){
+  if(cat&&p.brand!==cat)continue;
+  const key=p.brand+'|'+p.name;
+  if(!grouped.has(key))grouped.set(key,[]);
+  grouped.get(key).push(p);
+ }
+ const groups=[...grouped.values()].filter(options=>!q||options.some(p=>[p.name,p.brand,p.devices,p.duration,...p.extra.map(d=>d.value)].join(' ').toLowerCase().includes(q)));
+ const optionsCount=groups.reduce((n,g)=>n+g.length,0);
+ result.textContent=groups.length+' PRODUCTS · '+optionsCount+' PLANS'; count.textContent=new Set(products.map(p=>p.brand+'|'+p.name)).size+' PRODUCTS';
+ if(!groups.length){content.innerHTML='<div class="state"><div class="state-icon">⌕</div><h3>Product ရှာမတွေ့ပါ</h3><p>အခြားစာလုံးဖြင့် ရှာကြည့်ပါ သို့မဟုတ် category ကို ပြောင်းကြည့်ပါ။</p></div>';return}
+ const byBrand=new Map();
+ groups.forEach(group=>{const brand=group[0].brand;if(!byBrand.has(brand))byBrand.set(brand,[]);byBrand.get(brand).push(group)});
+ content.innerHTML=[...byBrand.entries()].map(([brand, items])=>'<section class="brand-section '+brandClass(brand)+'"><div class="brand-heading"><div><span class="brand-kicker">PRODUCT COLLECTION</span><h3>'+esc(brand)+'</h3></div><span class="brand-count">'+items.length+' products</span></div><div class="grid">'+items.map(options=>{
+  const p=options[0], feats=featureRows(p), img=imageFor(p);
+  return '<article class="card '+brandClass(p.brand)+'"><div class="product-head"><div class="product-image"><img src="'+esc(img)+'" alt="'+esc(p.brand+' '+p.name)+'" loading="lazy"></div><div><span class="product-brand">'+esc(p.brand)+'</span><h4>'+esc(p.name)+'</h4><span class="plan-count">'+options.length+' '+(options.length===1?'plan':'plans')+'</span></div></div><div class="price-panel"><div class="price-heading"><span>DEVICE / DURATION</span><span>PRICE</span></div>'+options.map(o=>{
+   const unit=o.currency?'$':'';
+   return '<div class="plan-row"><div class="plan-meta"><strong>'+esc(o.devices)+' '+(Number(o.devices)===1?'device':'devices')+'</strong><span>'+esc(o.duration)+(o.duration_label.toLowerCase().includes('year')?' year':'')+'</span>'+o.extra.map(d=>'<span class="extra">'+esc(d.label)+': '+esc(number(d.value))+'</span>').join('')+'</div><div class="plan-price"><strong>'+unit+esc(number(o.price))+'</strong>'+(o.currency&&rate?'<span>≈ '+esc(number(o.price*rate))+' MMK</span>':(!o.currency?'<span>Sheet value</span>':''))+'</div></div>';
+  }).join('')+'</div>'+(p.currency&&rate?'<p class="rate-note">1 USD = '+esc(number(rate))+' MMK · ခန့်မှန်းတန်ဖိုး</p>':'')+(feats.length?'<details class="features"><summary>Product features <span>('+feats.length+')</span></summary><ul>'+feats.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></details>':'')+'</article>';
+ }).join('')+'</div></section>').join('');
 }
 async function load(){
  content.innerHTML='<div class="state">Product အချက်အလက်များ ရယူနေပါတယ်...</div>'; result.textContent='LOADING...';
