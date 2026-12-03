@@ -19,7 +19,7 @@ function render(){
   const p=options[0], img=imageFor(p), detail='/product-detail.html?'+new URLSearchParams({brand:p.brand,product:p.name}).toString();
   return '<article class="card '+brandClass(p.brand)+'"><div class="product-head"><div class="product-image"><img src="'+esc(img)+'" alt="'+esc(p.brand+' '+p.name)+'" loading="lazy"></div><div><span class="product-brand">'+esc(p.brand)+'</span><h4>'+esc(p.name)+'</h4><span class="plan-count">'+options.length+' '+(options.length===1?'plan':'plans')+'</span></div></div><div class="price-panel"><div class="price-heading"><span>DEVICE / DURATION</span><span>PRICE</span></div>'+options.map(o=>{
    const unit=o.currency?'$':'';
-   return '<div class="plan-row"><div class="plan-meta"><strong>'+esc(o.devices)+' '+(Number(o.devices)===1?'device':'devices')+'</strong><span>'+esc(o.duration)+(o.duration_label.toLowerCase().includes('year')?' year':'')+'</span>'+o.extra.map(d=>'<span class="extra">'+esc(d.label)+': '+esc(number(d.value))+'</span>').join('')+'</div><div class="plan-price"><strong>'+unit+esc(number(o.price))+'</strong>'+(o.currency&&rate?'<span>≈ '+esc(number(o.price*rate))+' MMK</span>':(!o.currency?'<span>Sheet value</span>':''))+'</div></div>';
+   return '<div class="plan-row"><div class="plan-meta"><strong>'+esc(o.devices)+' '+(Number(o.devices)===1?'device':'devices')+'</strong><span>'+esc(o.duration)+(o.duration_label.toLowerCase().includes('year')?' year':'')+'</span>'+o.extra.map(d=>'<span class="extra">'+esc(d.label)+': '+esc(number(d.value))+'</span>').join('')+'</div><div class="plan-price"><strong>'+unit+esc(number(o.price))+'</strong>'+(o.currency&&rate?'<span>≈ '+esc(number(o.price*rate))+' MMK</span>':(!o.currency?'<span>Currency not specified</span>':''))+'</div></div>';
   }).join('')+'</div>'+(p.currency&&rate?'<p class="rate-note">1 USD = '+esc(number(rate))+' MMK · ခန့်မှန်းတန်ဖိုး</p>':'')+'<a class="detail-link" href="'+esc(detail)+'">View product details</a></article>';
  }).join('')+'</div></section>').join('');
 }
@@ -30,7 +30,7 @@ async function load(){
   products=data.products;rate=data.rate;features=data.features;
   if(!products.length)throw Error('empty');
   const old=category.value; category.innerHTML='<option value="">All categories</option>'+[...new Set(products.map(p=>p.brand).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join(''); category.value=old;
-  sync.textContent='GOOGLE SHEETS · LIVE'; render();
+  sync.textContent='PRICE LIST'; render();
  }catch(e){result.textContent='DATA UNAVAILABLE';count.textContent='PRODUCT CATALOG';sync.textContent='CONNECTION NEEDED';
  content.innerHTML='<div class="state"><div class="state-icon">!</div><h3>Product data ချိတ်ဆက်လို့မရသေးပါ</h3><p>Internet connection ကို စစ်ဆေးပြီး Refresh ပြန်လုပ်ကြည့်ပါ။</p></div>';
  }
