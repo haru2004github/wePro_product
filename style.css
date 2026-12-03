@@ -74,3 +74,23 @@ header{background:#fff;border-bottom-color:#ff7316}
 @media(max-width:560px){.brand-section .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-tile,.product-tile-link{border-radius:16px}.tile-art{height:155px}.tile-art img{height:112px}.tile-art::before{width:130px;height:130px}.tile-art::after{width:170px;height:170px}.tile-glow{width:94px;height:94px}.tile-info{padding:15px}.tile-info h4{font-size:16px;margin:6px 0 16px}.tile-brand{font-size:11px}.tile-action{font-size:13px;gap:6px}.tile-action span{width:23px;height:23px}}
 @media(max-width:350px){.brand-section .grid{grid-template-columns:1fr 1fr;gap:9px}.tile-info{padding:12px}.tile-info h4{font-size:15px}.tile-art{height:140px}}
 @media(prefers-reduced-motion:reduce){.product-tile{animation:none}.product-tile,.tile-art img,.tile-art::before,.tile-art::after,.tile-action span{transition:none}.product-tile:hover,.product-tile:hover .tile-art img{transform:none}}
+/* Stronger wePro blue and orange contrast throughout the catalogue. */
+:root{--ink:#102e50;--line:#cadbed;--paper:#e5eff9}
+body{background:linear-gradient(180deg,#e7f1fb 0%,#dceaf7 100%);color:var(--ink)}
+header{background:#fff;border-bottom:3px solid #ff7316;box-shadow:0 5px 24px #12355a18}
+.hero{background:radial-gradient(circle at 80% 25%,#2b6593 0%,transparent 38%),linear-gradient(120deg,#0b2342 0%,#163e68 65%,#1d5681 100%);color:#fff}
+.hero-copy p{color:#e2edf8}.hero .eyebrow{color:#ffba81}.hero h1 em{color:#ff974a}.hero-copy a{color:#fff;border-color:#ff974a}.hero .orbit{border-color:#a7d7ff55}.hero .badge{background:#fff;color:#214b70;box-shadow:0 12px 30px #06172944}
+.hero .art svg path:first-child{fill:#ffaf70;stroke:#ff7316}.hero .art svg path:last-child{stroke:#713000}
+.catalog{position:relative}.heading h2{color:#112f50}.heading p{color:#355a7c}.heading .eyebrow,.brand-kicker{color:#b84a08}
+.toolbar .search,select{border-color:#c7d9ea;box-shadow:0 5px 18px #153c6210}.result,.caps,.brand-count{color:#456686}
+.brand-heading{border-bottom:2px solid #b6d0e8}.brand-heading h3{color:#123b63}.brand-count{background:#d3e6f8;color:#204e77;padding:6px 11px;border-radius:99px}
+.product-tile{border-color:#c5d9eb;box-shadow:0 8px 24px #123f6c18}
+.tile-art{background:linear-gradient(145deg,#bddcf5 0%,#d9ebfb 58%,#ffe1c9 100%)}
+.tile-art::before,.tile-art::after{border-color:#3975a742}.tile-glow{background:#eef7ff;box-shadow:0 0 0 20px #ffffff54,0 14px 35px #2358801c}
+.tile-info{border-top:1px solid #d8e5f2;background:#fff}.tile-brand{color:#bc4d08}.tile-action{color:#145d9e}.tile-action span{background:#dceeff;color:#165b97}
+.product-tile:nth-child(even) .tile-art{background:linear-gradient(145deg,#ffd9b9 0%,#ffecd9 45%,#cbe3f8 100%)}
+.detail-page{background:#e6f0fa}.detail-page main{background:linear-gradient(155deg,#dcebf8 0%,#edf5fc 48%,#dceaf7 100%);color:#102e50}
+.detail-image{background:linear-gradient(145deg,#c6e1f6,#fff 66%,#ffe0c6);border-color:#bad3e9;box-shadow:0 16px 38px #184d7b20}
+.detail-intro h1,.detail-section h2{color:#123657}.detail-description,.detail-section-heading p:not(.detail-eyebrow),.detail-rate{color:#365d7c}.detail-highlights span,.sheet-label{background:#d0e5f8;border-color:#abcde9;color:#174d7c}
+.detail-plan,.feature-grid li{border-color:#c7dced;box-shadow:0 8px 22px #184d7b12}.feature-grid li span{color:#c9540b}
+footer{background:#112f50;border-top:4px solid #ff7316}.foot p,.footnote,.footnote span{color:#d2e4f4}.foot .brand-logo{background:#fff;border-radius:8px;padding:5px}.foot .brand-caption{color:#d2e4f4;border-color:#7394b1}
