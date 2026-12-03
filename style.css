@@ -94,3 +94,14 @@ header{background:#fff;border-bottom:3px solid #ff7316;box-shadow:0 5px 24px #12
 .detail-intro h1,.detail-section h2{color:#123657}.detail-description,.detail-section-heading p:not(.detail-eyebrow),.detail-rate{color:#365d7c}.detail-highlights span,.sheet-label{background:#d0e5f8;border-color:#abcde9;color:#174d7c}
 .detail-plan,.feature-grid li{border-color:#c7dced;box-shadow:0 8px 22px #184d7b12}.feature-grid li span{color:#c9540b}
 footer{background:#112f50;border-top:4px solid #ff7316}.foot p,.footnote,.footnote span{color:#d2e4f4}.foot .brand-logo{background:#fff;border-radius:8px;padding:5px}.foot .brand-caption{color:#d2e4f4;border-color:#7394b1}
+/* Give each product image a larger, prominent display area. */
+.tile-art{height:300px}
+.tile-art img{width:90%;height:245px}
+.tile-glow{width:190px;height:190px}
+.tile-art::before{width:225px;height:225px}
+.tile-art::after{width:280px;height:280px}
+.detail-image{min-height:480px}
+.detail-image img{height:400px}
+@media(max-width:800px){.tile-art{height:255px}.tile-art img{height:210px}.detail-image{min-height:360px}.detail-image img{height:300px}}
+@media(max-width:560px){.tile-art{height:190px}.tile-art img{width:90%;height:160px}.tile-glow{width:126px;height:126px}.tile-art::before{width:150px;height:150px}.tile-art::after{width:190px;height:190px}.detail-image{min-height:330px}.detail-image img{height:280px}}
+@media(max-width:350px){.tile-art{height:175px}.tile-art img{height:145px}}
