@@ -26,7 +26,7 @@ function render(){
 async function load(){
  content.innerHTML='<div class="state">Product အချက်အလက်များ ရယူနေပါတယ်...</div>'; result.textContent='LOADING...';
  try{
-  const response=await fetch('/api/products',{cache:'no-store'}), data=await response.json(); if(!response.ok) throw Error('access');
+  const response=await fetch('/api/products',{cache:'no-store'}); if(response.status===401){products=[];result.textContent='PASSCODE REQUIRED';sync.textContent='ACCESS RESTRICTED';pricingAuth.gate(content);return} const data=await response.json();if(!response.ok) throw Error('access');
   products=data.products;rate=data.rate;features=data.features;
   if(!products.length)throw Error('empty');
   const old=category.value; category.innerHTML='<option value="">All categories</option>'+[...new Set(products.map(p=>p.brand).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join(''); category.value=old;

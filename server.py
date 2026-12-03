@@ -3,6 +3,7 @@ from urllib.request import Request, urlopen
 from html.parser import HTMLParser
 from pathlib import Path
 import base64, json, os
+from security import authorized, login_request
 ROOT = Path(__file__).resolve().parent
 URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSkNvAi8LAuIxawnKH47-cxYvu9dx7GWhx56yJJVtfaLpaBAyNoLjNr_C8pQMyk4kBzYERu0221JFoI/pubhtml?gid=1823919378&single=true'
 class Payload(HTMLParser):
@@ -41,12 +42,13 @@ def load_data():
 class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
   if self.path.split('?')[0]=='/api/products':
+   if not authorized(self.headers): self.json(401,{'error':'Authentication required.'}); return
    try: self.json(200,load_data())
    except Exception as e:
     print('Sheet error:',repr(e),flush=True)
     self.json(503,{'error':'Google Sheet ကို ယခုအချိန်တွင် ဖတ်လို့မရပါ။ Refresh ပြန်လုပ်ကြည့်ပါ။'})
    return
-  files={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/shared.js':('shared.js','text/javascript; charset=utf-8'),'/product-detail.html':('product-detail.html','text/html; charset=utf-8'),'/detail.js':('detail.js','text/javascript; charset=utf-8')}
+  files={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/shared.js':('shared.js','text/javascript; charset=utf-8'),'/product-detail.html':('product-detail.html','text/html; charset=utf-8'),'/detail.js':('detail.js','text/javascript; charset=utf-8'),'/auth.js':('auth.js','text/javascript; charset=utf-8')}
   path=self.path.split('?')[0]
   if path.startswith('/assets/'):
    asset=(ROOT / path.lstrip('/')).resolve()
@@ -56,6 +58,12 @@ class Handler(BaseHTTPRequestHandler):
   entry=files.get(path)
   if not entry: self.send_error(404); return
   data=(ROOT/entry[0]).read_bytes(); self.send_response(200); self.send_header('Content-Type',entry[1]); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
+ def do_POST(self):
+  if self.path.split('?')[0]!='/api/login': self.send_error(404); return
+  status,payload,cookie=login_request(self); data=json.dumps(payload,ensure_ascii=False).encode()
+  self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store')
+  if cookie: self.send_header('Set-Cookie',cookie)
+  self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
  def json(self,status,payload):
   data=json.dumps(payload,ensure_ascii=False).encode()
   self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)

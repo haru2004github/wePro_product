@@ -6,6 +6,7 @@ async function loadDetail(){
  if(!brand||!name){showMessage('Product ကို ရွေးချယ်ပါ','Product စာရင်းမှ မိမိကြည့်လိုသော product ကို ရွေးချယ်ပါ။');return}
  try{
   const response=await fetch('/api/products',{cache:'no-store'});
+  if(response.status===401){pricingAuth.gate(root);return}
   if(!response.ok)throw Error('network');
   const data=await response.json();features=data.features||{};
   const options=data.products.filter(p=>p.brand===brand&&p.name===name);
