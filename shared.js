@@ -11,6 +11,6 @@ function featureRows(p){
 }
 const imageFor=p=>{
  const key=p.brand.toLowerCase()+'|'+p.name.toLowerCase();
- const images={'kaspersky|standard':'kaspersky-standard.png','kaspersky|plus':'kaspersky-plus.png','kaspersky|premium':'kaspersky-premium.webp','bitdefender|antivirus plus':'bitdefender-antivirus-plus.png','bitdefender|internet security':'bitdefender-internet-security.png','bitdefender|antivirus for mac':'bitdefender-mac.png','bitdefender|total security':'bitdefender-total-security.png','dr. web|security space (pc)':'drweb-security-space.png','dr. web|security space (android)':'drweb-security-space.png'};
- return '/assets/products/'+(images[key]||(p.brand.toLowerCase().includes('windows')?'windows.avif':''));
+ const images={'kaspersky|standard':'kaspersky-standard.png','kaspersky|plus':'kaspersky-plus.png','kaspersky|premium':'kaspersky-premium-transparent.png','bitdefender|antivirus plus':'bitdefender-antivirus-plus.png','bitdefender|internet security':'bitdefender-internet-security.png','bitdefender|antivirus for mac':'bitdefender-mac.png','bitdefender|total security':'bitdefender-total-security.png','dr. web|security space (pc)':'drweb-security-space.png','dr. web|security space (android)':'drweb-security-space.png'};
+ return '/assets/products/'+(images[key]||(p.brand.toLowerCase().includes('windows')?'windows-transparent.png':''));
 };
