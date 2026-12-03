@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
     print('Sheet error:',repr(e),flush=True)
     self.json(503,{'error':'Google Sheet ကို ယခုအချိန်တွင် ဖတ်လို့မရပါ။ Refresh ပြန်လုပ်ကြည့်ပါ။'})
    return
-  files={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8')}
+  files={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/shared.js':('shared.js','text/javascript; charset=utf-8'),'/product-detail.html':('product-detail.html','text/html; charset=utf-8'),'/detail.js':('detail.js','text/javascript; charset=utf-8')}
   path=self.path.split('?')[0]
   if path.startswith('/assets/'):
    asset=(ROOT / path.lstrip('/')).resolve()
